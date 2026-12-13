@@ -25,13 +25,17 @@ Open terminal and try execute some kali linux commands
 Find out the ip address of the attackers system
 ## OUTPUT:
 
+![Alt text](images5/ifconfig.png)
 
 Invoke msfconsole:
 ## OUTPUT:
 
+![Alt text](images5/msfconsole.png)
 
 Type help or a question mark "?" to see the list of all available commands you can use inside msfconsole.
 
+
+![Alt text](images5/command.png)
 
 
 
@@ -40,6 +44,8 @@ Following command is executed for scanning the systems on our local area network
 msf >  nmap -sT 192.168.1810/24 -p1-1000  (Replace with appropriate IP Address)
 ## OUTPUT:
 
+![Alt text](images5/nmap.png)
+
 step4:
 use the db-nmap command to scan and save the results into Metasploit's postgresql attached database. In that way, you can use those results in the exploitation stage later.
 
@@ -47,12 +53,14 @@ scan the targets with the command db_nmap as follows.
 msf > db_nmap 192.168.181.0/24
 ## OUTPUT:
 
-
+![Alt text](images5/dbnmap.png)
 
 Metasploit has a multitude of scanning modules built in. If we open another terminal, we can navigate to Metasploit's auxiliary modules and list all the scanner modules.
 cd /usr/share /metasploit-framework/modules/auxiliary
 kali > ls -l
 ## OUTPUT:
+
+![Alt text](images5/lsl.png)
 
 
 
@@ -60,17 +68,18 @@ Search is a powerful command in Metasploit that you can use to find what you wan
 msf >search name:Microsoft type:exploit
 ## OUTPUT:
 
+![Alt text](images5/searchtype.png)
 
 
 The info command provides information regarding a module or platform,
 
+## OUTPUT
+
+![Alt text](images5/authbypass.png)
+
 Before beginning, set up the Metasploit database by starting the PostgreSQL server and initialize msfconsole database as follows:
 systemctl start postgresql
 msfdb init
-## OUTPUT:
-
-
-
 
 ## MYSQL ENUMERATION
 Find the IP address of the Metasploitable machine first. Then, use the db_nmap command in msfconsole with Nmap flags to scan the MySQL database at 3306 port.
@@ -78,29 +87,31 @@ db_nmap -sV -sC -p 3306 <metasploitable_ip_address>
 
 ## OUTPUT:
 
+![Alt text](images5/dbsql.png)
+
 Use the search option to look for an auxiliary module to scan and enumerate the MySQL database.
 search type:auxiliary mysql
 ## OUTPUT:
 
-
+![Alt text](images5/auxiliarymysql.png)
 use the auxiliary/scanner/mysql/mysql_version module by typing the module name or associated number to scan MySQL version details.
 use 11
 Or:
 use auxiliary/scanner/mysql/mysql_version
 ## OUTPUT:
-
+![Alt text](images5/showop.png)
 
 
 
 Use the set rhosts command to set the parameter and run the module, as follows:
 ## OUTPUT:
 
-
+![Alt text](images5/rhost.png)
 
 After scanning, you can also brute force MySQL root account via Metasploit's auxiliary(scanner/mysql/mysql_login) module.
 ## OUTPUT:
 
-
+![Alt text](images5/showop2.png)
 
 
 set the PASS_FILE parameter to the wordlist path available inside /usr/share/wordlists:
@@ -113,7 +124,7 @@ set BLANK_PASSWORDS true
 
 
 
-
+![Alt text](images5/last.png)
 
 
 ## RESULT:
